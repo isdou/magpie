@@ -9067,10 +9067,12 @@ function modalBackground(inert) {
     // over the dialog, and made inert it let every click through to the
     // fields beneath (#2188). So is the status pill, where a long failure
     // of Test models is scrolled and copied (#8115): the footer stays live,
-    // its other children inert
+    // its other children inert. Native <dialog> elements (confirmAction,
+    // artifacts) sit in the top layer above #modal; making one inert blocks
+    // both the <dialog> itself and #modal underneath it.
     const modal = $("#modal"), pop = $("#pop"), status = $("#status"), foot = status.parentElement;
     modalBackgroundElements = [...document.body.children, ...foot.children].filter((element) =>
-      element !== modal && element !== pop && element !== foot && element !== status && element.tagName !== "SCRIPT" && !element.inert);
+      element !== modal && element !== pop && element !== foot && element !== status && element.tagName !== "SCRIPT" && element.tagName !== "DIALOG" && !element.inert);
     for (const element of modalBackgroundElements) element.inert = true;
     status.classList.add("past"); // said before it opened: takes no clicks from it (#8294)
   } else {
